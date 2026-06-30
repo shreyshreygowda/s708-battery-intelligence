@@ -1,5 +1,9 @@
+import math
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from data import CITY_COORDS, COMPANIES
 
 app = FastAPI(title="S708 Battery Intelligence API", version="0.1.0")
 
@@ -19,100 +23,42 @@ def health() -> dict[str, str]:
 
 @app.get("/api/dashboard")
 def dashboard() -> dict:
-    raw_names = [
-        "Cirba Solutions",
-        "Solid Power",
-        "Albemarle",
-        "Nth Cycle",
-        "Cabot",
-        "Koura",
-        "ICL",
-        "ABTC",
-        "Novoni",
-        "Mitra Chem",
-        "Standard Lithium",
-        "Honeywell",
-        "Revex",
-        "Sila",
-        "Li Industries",
-        "Entek",
-        "Forge Battery",
-        "Solvay",
-        "Syensqo",
-        "EnerSys",
-        "DOW",
-        "Ascend Elements",
-        "Birla Carbon",
-        "Braskem",
-        "Group14",
-        "Talon Metals Corp",
-        "Blue Whale Materials",
-        "Form Energy",
-        "Element 25",
-        "South 32",
-        "Clarios",
-        "nanograf",
-        "Urbix",
-        "6K",
-        "Microporous",
-        "Anovion",
-        "TerraVolta",
-        "BlueOval SK",
-        "Syrah",
-        "Redwood materials",
-        "Li Cycle",
-        "ioneer",
-        "Lithium Americas",
-        "ultium cells",
-        "eos",
-        "Kore Power",
-        "aspen aerogels",
-        "Argonne National Laboratory",
-        "Brookhaven National Laboratory",
-        "National Renewable Energy Laboratory",
-        "Oak Ridge National Laboratory",
-        "Pacific Northwest National Laboratory",
-    ]
-    lab_names = {
-        "Argonne National Laboratory",
-        "Brookhaven National Laboratory",
-        "National Renewable Energy Laboratory",
-        "Oak Ridge National Laboratory",
-        "Pacific Northwest National Laboratory",
-    }
-    segments = [
-        "Unclassified",
-        "Raw Materials",
-        "Cathode/Anode Materials",
-        "Electrolytes & Separators",
-        "Cell Manufacturing",
-        "Pack + BMS",
-        "Recycling",
-        "R&D Institutions",
-    ]
+    # Spread companies that share the same city so their pins don't stack
+    # exactly on top of one another. The offset is deterministic per city.
+    seen_per_city: dict[str, int] = {}
     companies = []
-    for idx, name in enumerate(raw_names):
-        if name in lab_names:
-            segment = "R&D Institutions"
-            entity_type = "National Lab"
-        else:
-            segment = "Unclassified"
-            entity_type = "Company"
+    for name, location, segment, entity_type, us_basis in COMPANIES:
+        coords = CITY_COORDS.get(location)
+        lat = lng = None
+        if coords:
+            order = seen_per_city.get(location, 0)
+            seen_per_city[location] = order + 1
+            if order:
+                angle = order * 2.399963  # golden angle in radians
+                radius = 0.012 * ((order + 1) ** 0.5)
+                lat = coords[0] + radius * math.cos(angle)
+                lng = coords[1] + radius * math.sin(angle)
+            else:
+                lat, lng = coords[0], coords[1]
         companies.append(
             {
                 "name": name,
-                "location": "",
+                "location": location,
                 "segment": segment,
                 "entity_type": entity_type,
-                "map_x": 10 + ((idx * 13) % 80),
-                "map_y": 16 + ((idx * 17) % 66),
+                "us_basis": us_basis,
+                "lat": lat,
+                "lng": lng,
             }
         )
+
+    segments = sorted({company["segment"] for company in companies})
+    mapped_count = sum(1 for company in companies if company["lat"] is not None)
 
     return {
         "kpis": [
             {"label": "Organizations Tracked", "value": str(len(companies))},
-            {"label": "Rows Classified", "value": "5 / 52"},
+            {"label": "Mapped to Location", "value": f"{mapped_count} / {len(companies)}"},
             {"label": "Federal Spend Modeled", "value": "$1.24B (Dummy)"},
         ],
         "segments": segments,
