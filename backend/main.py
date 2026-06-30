@@ -22,6 +22,7 @@ def health() -> dict[str, str]:
 
 
 @app.get("/api/dashboard")
+@app.get("/dashboard")
 def dashboard() -> dict:
     # Spread companies that share the same city so their pins don't stack
     # exactly on top of one another. The offset is deterministic per city.
