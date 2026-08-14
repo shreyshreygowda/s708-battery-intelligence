@@ -2,8 +2,8 @@
 
 Leadership-preview application mapping the U.S. battery supply chain ecosystem.
 
-- `frontend/`: React 19 + Vite UI — interactive Leaflet map, organization directory, value-chain and venture/research views
-- `backend/`: FastAPI API serving the company dataset, geocoded map coordinates, and funding/rubric data
+- `frontend/`: React 19 + Vite UI — interactive Leaflet map and organization directory
+- `backend/`: FastAPI API serving the company dataset, geocoded map coordinates, and dashboard KPIs
 
 ## Features
 
@@ -29,7 +29,7 @@ uvicorn main:app --reload
 API runs on `http://127.0.0.1:8000`. Key endpoints:
 
 - `GET /health` — health check
-- `GET /api/dashboard` — full dashboard payload (companies, coordinates, KPIs, funding, rubrics)
+- `GET /api/dashboard` — full dashboard payload (companies, coordinates, KPIs)
 
 ### 2) Frontend (React)
 
@@ -63,5 +63,4 @@ Vercel strips the `/api` prefix before forwarding to the backend, so the API exp
 
 ## Current scope
 
-- Uses placeholder figures for some funding/rubric data, but with a production-like schema
 - Ready to swap from the hardcoded `data.py` source to a database later

@@ -91,37 +91,6 @@ h3 {
   box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.18);
 }
 
-.nav-actions {
-  display: flex;
-  gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 0.28rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.nav-actions button {
-  border: 0;
-  background: transparent;
-  color: #c7ccf5;
-  border-radius: 999px;
-  padding: 0.42rem 0.95rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-
-.nav-actions button:hover {
-  color: #fff;
-}
-
-.nav-actions button.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
-}
-
 .hero-content {
   margin-top: 1.7rem;
 }
@@ -155,10 +124,6 @@ h3 {
 
 .grid.three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.grid.two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .card {
@@ -499,98 +464,8 @@ h3 {
   border-color: #f6e0bd;
 }
 
-/* ---------- Charts / lists / tables ---------- */
-.bars {
-  margin-top: 0.85rem;
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 1.3fr 2fr auto;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.7rem;
-}
-
-.bar-row p {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.bar-track {
-  height: 0.6rem;
-  border-radius: 999px;
-  background: #eef0f7;
-  overflow: hidden;
-}
-
-.bar-track span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-}
-
-.preference-list {
-  margin: 0.7rem 0 0;
-  padding-left: 1.1rem;
-}
-
-.preference-list li {
-  margin-bottom: 0.65rem;
-}
-
-.preference-list strong {
-  font-weight: 600;
-}
-
-.preference-list span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.table-wrap {
-  margin-top: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: auto;
-  max-height: 460px;
-  background: #fff;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 640px;
-}
-
-th,
-td {
-  padding: 0.6rem 0.7rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  font-size: 0.87rem;
-}
-
-tbody tr:hover {
-  background: #fafbff;
-}
-
-th {
-  position: sticky;
-  top: 0;
-  background: #f3f4fb;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
 @media (max-width: 960px) {
   .grid.three,
-  .grid.two,
   .map-shell {
     grid-template-columns: 1fr;
   }
